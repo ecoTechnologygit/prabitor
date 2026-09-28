@@ -2,8 +2,14 @@
 	"defaultBranch": "main",
 	"maxWorkers": 4,
 	"gateTimeoutSec": 900,
-	"linkNodeModules": true,
-	"gates": [],
+	"linkNodeModules": false,
+	"gates": [
+		{ "name": "sync", "cmd": "uv sync --frozen", "fast": true },
+		{ "name": "lint", "cmd": "uv run ruff check .", "fast": true },
+		{ "name": "format", "cmd": "uv run ruff format --check .", "fast": true },
+		{ "name": "types", "cmd": "uv run mypy" },
+		{ "name": "test", "cmd": "uv run pytest", "fast": true }
+	],
 	"scout": {
 		"enabled": false,
 		"model": "smol",
